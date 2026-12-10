@@ -18,7 +18,8 @@ def on_message(client1, userdata, message):
 def on_subscribe(client, userdata, mid, granted_qos):
     m="on_subscribe callback mid "+str(mid)
 
-Q0S=0
+Q0S=1
+
 broker_address="192.168.200.43"
 
 client1 = mqtt.Client("P1")    #create new instance
@@ -34,15 +35,18 @@ print("starting the loop")
 client1.loop_start()    #start the loop
 print("subscribing QOS=",Q0S)
 
-r=client1.subscribe("BlockHeat/right23",Q0S)
+r=client1.subscribe("BlockHeat/left24",Q0S)
 while not client1.connected_flag:
     print("waiting for connect")
     time.sleep(0.5)
 while not q.empty():
     message = q.get()
     print("queue: ",message)
-    if message == "true":
-        print("message is true & turning on left24")
+    if message == "false":
+        print("message is false & turning ON left24")
         os.system("/home/robin/raspi-git/BlockHeat41/BH-left24-on-mqtt.py")
+    if message == "true":
+        print("message is true & turning OFF left24")
+        os.system("/home/robin/raspi-git/BlockHeat41/BH-left24-off-mqtt.py")
 client1.disconnect()
 client1.loop_stop()
