@@ -38,10 +38,13 @@ if debug > 0:
 ##### Removed the time restraint 3:00am - 3:30am because I change when coldStart.py starts
 # if debug is OFF and temp is COLD turn on outputs
 if debug == 0 and lines2 <= -18:
+    print("debus == 0 & temp <= -18, so turning both relays on")
     os.system("/home/robin/raspi-git/BlockHeat41/BH-right23-on-mqtt.py")
     os.system("/home/robin/raspi-git/BlockHeat41/BH-left24-on-mqtt.py")
 else: # if debug is ON or temp is not COLD enough, just print
-       print("debug > 0, or temp is :",lines2)
+    print("debug > 0, or temp is :",lines2)
+    os.system("/home/robin/raspi-git/BlockHeat41/BH-right23-off-mqtt.py")
+    os.system("/home/robin/raspi-git/BlockHeat41/BH-left24-off-mqtt.py")
 cht = open("/home/robin/lastNightTemp", "w")
 cht.write (str(lines2))
 cht.close()
